@@ -1,6 +1,6 @@
 # Platform playbook
 
-How each platform behaves when Claude applies through the built-in browser pane, learned from real applications
+How each platform behaves when Antigravity applies through its built-in Browser Agent (`browser` subagent, driving Chrome via Chrome DevTools), learned from real applications
 (German UIs, late 2026). Update this file whenever a platform changes.
 
 ## Search URLs
@@ -47,14 +47,14 @@ Starting points; replace `{q}` with a URL-encoded title and `{loc}` with a city.
 | Greenhouse | Use the embed form `boards.greenhouse.io/embed/job_app?for=<board>&token=<gh_jid>` (no cookie wall). Text fields accept the native value setter + input event; react-select dropdowns: click, type, Enter. File upload: click the **`label` "Attach" by its ref** (coordinate clicks on the button opened nothing) and then run `upload_file.sh`. Export-control checkboxes: click by ref. |
 | Ashby (e.g. OpenAI) | Single page, no account. Click fields and type; location is an autocomplete (choose the option); date as MM/DD/YYYY; Yes/No are buttons; reCAPTCHA is invisible. |
 | Google Careers | Requires creating a Google Careers profile before the first application → the user does that. |
-| Personio, softgarden, Workday, SuccessFactors | Usually standard file inputs; some require an account (user creates it). SuccessFactors / j2w sites (e.g. BayernLB) load slowly and hide the form in a frame: see the skill section "Never skip a job because of a technical problem". **Personio and Dover show a Cloudflare check that fails in the built-in browser → golden rule: apply in Claude in Chrome** (`CLAUDE.md` rule 11, `apply.md` "Applying in Claude in Chrome"; worked 2026-11-23 for Eraneos, BITS, VESTIGAS). |
+| Personio, softgarden, Workday, SuccessFactors | Usually standard file inputs; some require an account (user creates it). SuccessFactors / j2w sites (e.g. BayernLB) load slowly and hide the form in a frame: see the skill section "Never skip a job because of a technical problem". **Personio and Dover show a Cloudflare check → golden rule: apply via Antigravity's built-in Browser Agent in real Chrome** (`AGENTS.md` rule 11, `.agent/skills/job-scan-apply/apply.md`). |
 
 ## File uploads
-Three methods — macOS dialog script, Claude in Chrome (Windows), manual paste — see **`docs/file-uploads.md`**. With the macOS script:
-1. Click the page's choose-file control in the browser pane (a real click; a script `.click()` often opens nothing).
-2. Within ~10 s run `tools/upload_file.sh "/absolute/path/file.pdf"`.
+Three methods — macOS dialog script, Antigravity Browser Agent, manual paste — see **`docs/file-uploads.md`**. With the macOS script:
+1. Have the Browser Agent click the page's choose-file control in Chrome (a real click; a script `.click()` often opens nothing).
+2. Within ~10 s run `tools/upload_file.sh "/absolute/path/file.pdf" "Google Chrome"`.
 3. Verify the file name appears on the page. If the portal needs a category per file, set it before step 1.
-Requires macOS Accessibility for Claude, see `docs/macos-permissions.md`.
+Requires macOS Accessibility permission, see `docs/macos-permissions.md`.
 
 ## General
 - Screenshot coordinates on a Retina Mac are CSS pixels × 2.

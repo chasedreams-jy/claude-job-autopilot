@@ -69,13 +69,20 @@ def contact_line(items):
     return ' · '.join(out)
 
 
-def btext(b): return b.get('text') if isinstance(b, dict) else b
+def btext(b):
+    if not isinstance(b, dict):
+        return b
+    return f'{b.get("before", "")}{b.get("text", "")}{b.get("after", "")}'
 
 
 def bitem(b):
-    """<li> with optional nested sub-bullets: a lead line plus `sub: [...]` (CV rule 20)."""
+    """<li> with optional hyperlink (`url`, `before`, `after`) and nested sub-bullets (CV rule 20)."""
     sub = b.get('sub') if isinstance(b, dict) else None
-    return f'<li>{E(btext(b))}' + ('<ul class="sub">' + ''.join(bitem(x) for x in sub) + '</ul>' if sub else '') + '</li>'
+    if isinstance(b, dict) and b.get('url'):
+        body = f'{E(b.get("before", ""))}<a href="{E(b["url"])}">{E(b.get("text", ""))}</a>{E(b.get("after", ""))}'
+    else:
+        body = E(btext(b))
+    return f'<li>{body}' + ('<ul class="sub">' + ''.join(bitem(x) for x in sub) + '</ul>' if sub else '') + '</li>'
 
 
 def bflat(b):
@@ -93,12 +100,18 @@ def cv_html(d):
     body = [f'<header class="top"><div>{head}</div>{photo}</header>']
     if d.get('summary'): body.append(f'<div class="summary">{E(d["summary"])}</div>')
     for s in d.get('sections', []):
-        body.append(f'<h2>{E(s.get("title"))}</h2>')
+        cls = ' style="break-before: page; page-break-before: always;"' if s.get('page_break') else ''
+        body.append(f'<h2{cls}>{E(s.get("title"))}</h2>')
         k = s.get('kind')
         if k == 'entries':
             for it in s.get('items', []):
-                when = ' · '.join(x for x in (it.get('when'), it.get('where')) if x)
-                h = f'<div class="entry"><div class="row"><span class="what">{E(it.get("what"))}</span><span class="when">{E(when)}</span></div>'
+                date_str = it.get('when') or ''
+                where_str = it.get('where') or ''
+                if date_str and where_str:
+                    meta_html = f'<span class="date">{E(date_str)}</span><span class="where">{E(where_str)}</span>'
+                else:
+                    meta_html = E(date_str or where_str)
+                h = f'<div class="entry"><div class="row"><span class="what">{E(it.get("what"))}</span><span class="when">{meta_html}</span></div>'
                 if it.get('note'): h += f'<div class="note">{E(it["note"])}</div>'
                 if it.get('bullets'): h += '<ul>' + ''.join(bitem(b) for b in it['bullets']) + '</ul>'
                 body.append(h + '</div>')

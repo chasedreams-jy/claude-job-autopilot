@@ -3,8 +3,8 @@
 Each item: what went wrong → what fixed it. 每条：出了什么问题 → 怎么解决的。
 
 ## Browser and logins · 浏览器与登录
-1. **Wrong browser** — Claude used the Chrome extension while the user had logged in inside Claude's built-in browser. → Always use the built-in pane; logins persist there.
-   **用错浏览器**：用户在 Claude 内置浏览器登录，Claude 却去用 Chrome。→ 一律用内置浏览器。
+1. **Wrong browser** — Using a different browser profile while the user had logged in inside Chrome driven by Antigravity's Browser Agent. → Always use Antigravity's built-in Browser Agent (`browser` subagent); logins persist in Chrome.
+   **用错浏览器**：用户在 Antigravity 内置 Browser Agent 驱动的 Chrome 里登录，却切去了别的窗口。→ 一律用 Antigravity 内置 Browser Agent。
 2. **Login check false positive on Indeed** — the quick-apply page looked normal while logged out. → Check for the account menu before starting.
    **Indeed 登录误判**：未登录时页面看起来也正常。→ 先确认右上角账户菜单。
 3. **Closing the pane loses form state** — half-filled portal forms are gone. → Reopen, refill, re-tick consent boxes.
@@ -21,10 +21,10 @@ Each item: what went wrong → what fixed it. 每条：出了什么问题 → �
    **验证码**：Claude 按规则不做，用户填完 Claude 继续。
 
 ## Files and uploads · 文件与上传
-8. **The built-in browser cannot upload files**, and SmartRecruiters hides inputs in shadow DOM. → `tools/upload_file.sh` drives the macOS Open dialog (Cmd+Shift+G → path → Return → Return). Windows: Claude in Chrome's `file_upload` or a manual paste (`docs/file-uploads.md`).
-8a. **Attaching a file with page JavaScript from a local server does not work** — the built-in browser blocks requests from internet pages to the computer (`ERR_BLOCKED_BY_CLIENT`). That is a security boundary; do not work around it.
-    **用页面脚本从本地服务器取文件不可行**：内置浏览器禁止网页访问本机，这是安全边界，不要绕过。
-   **内置浏览器不能上传文件**：用脚本驱动系统"打开"对话框。
+8. **Antigravity's Browser Agent has no local filesystem tools**, and SmartRecruiters hides inputs in shadow DOM. → `tools/upload_file.sh` drives the macOS Open dialog (Cmd+Shift+G → path → Return → Return). Windows: manual paste (`docs/file-uploads.md`).
+8a. **Attaching a file with page JavaScript from a local server does not work** — the browser blocks requests from internet pages to the computer (`ERR_BLOCKED_BY_CLIENT`). That is a security boundary; do not work around it.
+    **用页面脚本从本地服务器取文件不可行**：浏览器禁止网页访问本机，这是安全边界，不要绕过。
+   **Browser Agent 不能直接读本地文件上传**：用脚本驱动系统"打开"对话框。
 9. **Permission lost after rebuilding a helper app** — each `osacompile` build is a new identity for macOS privacy settings (three re-authorisations). → Run `osascript` from Claude itself and grant Accessibility to Claude once.
    **自制 app 每次重编译都丢权限**：直接由 Claude 调 osascript，只给 Claude 授权一次。
 10. **The dialog was not found** — it is a sheet of the Claude window, not a separate window. → Script waits for `sheet 1 of window 1` of process Claude.
@@ -112,7 +112,7 @@ job title and no login form. Check a sample of snapshots by size and content aft
   **LinkedIn 外链被拦截**：从链接 `safety/go?url=` 里解出真实地址再打开。
 - **LinkedIn job id**: after searching, the URL's `currentJobId` is the first card; `https://www.linkedin.com/jobs/view/<id>/` is the direct link.
 - **StepStone `ag=` takes 1, 3, 7, 14** (`age_2` is silently ignored and returns everything).
-- **Cloudflare Turnstile ("Bestätigen Sie, dass Sie ein Mensch sind")** on Personio forms keeps the send button grey in the built-in pane and never passes. **Golden rule (CLAUDE.md rule 11): apply in Claude in Chrome** (see "Personio / Cloudflare pages work in Claude in Chrome" below); do not ask the user to tick it, do not skip the job.
+- **Cloudflare Turnstile ("Bestätigen Sie, dass Sie ein Mensch sind")** on Personio forms keeps the send button grey in embedded panes. **Golden rule (`AGENTS.md` rule 11): apply via Antigravity's built-in Browser Agent in real Chrome** (see "Personio / Cloudflare pages work via Antigravity's Browser Agent" below); do not ask the user to tick it in an embedded pane, do not skip the job.
 - **Company portals that only offer a login** (BCG studenttalent.bcg.com) → user logs in or creates the account; mark the job *waiting on you*.
 - **Ashby (OpenAI)**: the start-date field is a date picker — click it, type `MM/DD/YYYY`; location is a combobox (type, then click the option). Declaration checkbox + "Submit Application"; success text "Your application was successfully submitted". OpenAI allows at most 5 applications per 180 days.
 - **Company career pages that embed Ashby (BLP)**: the page itself shows no form. Hosted form = `https://jobs.ashbyhq.com/<company-slug>/<ashby_jid>/application`; try the company name with and without hyphens (`blp-digital` worked, `blp` and `BLP` gave 404).
@@ -136,10 +136,10 @@ job title and no login form. Check a sample of snapshots by size and content aft
 - **LinkedIn messaging shows every conversation** (friends, groups). When scanning for invitations read only recruiter threads; do not summarize or reuse the rest.
 
 
-## Cloudflare Turnstile fails in the built-in browser (Personio, Dover) · 2026-11-09
+## Cloudflare Turnstile fails in embedded panes (Personio, Dover) · 2026-11-09
 Personio career pages (`*.jobs.personio.de`) and Dover (`jobs.dover.com`) show a Cloudflare "confirm you are human" box above the submit button.
-In the built-in browser it ends in "Überprüfung fehlgeschlagen" even when the user clicks it by hand, and the portal then reports "Fehler beim Senden der Bewerbung".
-Do not try to get around it and do not prefill it in the pane. **Solved 2026-11-23: apply in Claude in Chrome** (golden rule, `CLAUDE.md` rule 11; section "Personio / Cloudflare pages work in Claude in Chrome" below).
+In embedded panes it ends in "Überprüfung fehlgeschlagen" even when the user clicks it by hand, and the portal then reports "Fehler beim Senden der Bewerbung".
+Do not try to get around it and do not prefill it in an embedded pane. **Solved 2026-11-23: apply via Antigravity's built-in Browser Agent in real Chrome** (golden rule, `AGENTS.md` rule 11; section "Personio / Cloudflare pages work via Antigravity's Browser Agent" below).
 
 ## Found on 2026-11-11 (scheduled daily run)
 - **Indeed URLs all looked identical to the tracker.** `dedupe.py` and `log_application.py` compared posting URLs with the whole query string cut off,
@@ -231,8 +231,8 @@ identical title at the same company even when that row is closed. Always read "S
   Nothing is sent by StepStone in that flow.
 - **Links with `target=_blank`** (BWI "Jetzt bewerben") are blocked by the pane and `navigate` to the portal host may be denied:
   remove the `target` attribute and click the link for real.
-- **Personio forms (`*.jobs.personio.de`, also behind `t.gohiring.com`) end in a Cloudflare Turnstile** in the built-in pane (on 2026-11-17 the user could not pass it in 4 of 4 forms). Do not prefill them there: use Claude in Chrome (golden rule, `CLAUDE.md` rule 11).
-- **Xing "Einfach bewerben" / external apply needs a Xing login** in the built-in browser. Without it, apply on the company site.
+- **Personio forms (`*.jobs.personio.de`, also behind `t.gohiring.com`) end in a Cloudflare Turnstile** in embedded panes → use Antigravity's built-in Browser Agent in real Chrome (golden rule, `AGENTS.md` rule 11).
+- **Xing "Einfach bewerben" / external apply needs a Xing login** in Chrome via Antigravity's Browser Agent. Without it, apply on the company site.
 - **LinkedIn `offsiteApplyUrl`** is in the logged-in `/jobs/view/<id>/` HTML (`offsiteApplyUrl\":\"…\"`); appcast.io links can
   answer 403 — then find the posting on the employer's own career page (IHK → ihk-muenchen.de/ueber-uns/karriere/Stellenanzeigen).
 - **Account walls (user's step):** SuccessFactors at HDI, Zurich and adesso ("Ein Nutzer mit dieser Email existiert bereits"),
@@ -260,33 +260,31 @@ identical title at the same company even when that row is closed. Always read "S
   The "Ich bin ein Mensch" FriendlyCaptcha before "Bewerbung absenden" is the user's step.
 - **Closing/reopening the Browser pane loses all tabs and the login sessions of unfinished forms** (SuccessFactors needs the user's
   login again). Keep the pane open until the batch is submitted.
-- **Personio forms (WSCAD, Woodmark …)** carry a Cloudflare Turnstile in the pane → apply in Claude in Chrome (golden rule); no longer "give up".
+- **Personio forms (WSCAD, Woodmark …)** carry a Cloudflare Turnstile in embedded panes → apply via Antigravity's built-in Browser Agent in real Chrome (golden rule); no longer "give up".
 - **KV Nordrhein (dvinci)** has an image captcha ("abgebildeten Zeichen") = user's step; **Stern Stewart** wants Geburtsdatum plus a
   Zeugnisse upload including Abitur — build it with `tools/kb_bundle.py --merge …` (Abitur does not exist for a Chinese BSc; say so).
 - **StepStone "Ich bin interessiert"** (BGV) submits instantly: list it, click only after the user's go.
 
-## Personio / Cloudflare pages work in Claude in Chrome · 2026-11-23
-**Golden rule (`CLAUDE.md` rule 11):** every application page with a human check is done in the user's own Chrome with Claude in Chrome.
-- **Why it works:** the built-in pane is an embedded, automation-flagged browser, so Cloudflare Turnstile never passes there. The user's real Chrome
-  (normal profile and fingerprint) was not challenged at all: Eraneos, BITS and VESTIGAS (all `*.jobs.personio.de`) were filled, the CV attached and
-  submitted without any check. If a check does appear, the user clicks it; Claude never clicks or bypasses it.
-- **Setup:** Chrome + the Claude in Chrome extension, connected (setup skill step 5b). With two connected browsers `tabs_context_mcp` asks for a choice:
-  `switch_browser` shows a Connect prompt in each, the user clicks Connect in the right one. Open your own tab, close it when done.
+## Personio / Cloudflare pages work via Antigravity's Browser Agent · 2026-11-23
+**Golden rule (`AGENTS.md` rule 11):** every application page with a human check is done in real Chrome via Antigravity's built-in Browser Agent (`browser` subagent).
+- **Why it works:** embedded, automation-flagged panes fail Cloudflare Turnstile. Real Chrome
+  (normal profile and fingerprint) is rarely challenged; if a check does appear, the user clicks it directly in Chrome and Antigravity never clicks or bypasses it.
+- **Setup:** Antigravity's built-in Browser Agent drives Chrome via Chrome DevTools. Open your own tab, close it when done.
 - **Personio form anatomy:** `https://<company>.jobs.personio.de/job/<id>/apply`; fields First / Last / Email / Phone / "Available from" (free text,
   DD.MM.YYYY) plus company-specific ones (source, expected salary, gender, language levels, work style, years of experience, Python level);
-  documents block with `Upload CV` file input (use `file_upload` with its ref) and optional Cover letter / Certificates / Other (leave empty).
+  documents block with `Upload CV` file input and optional Cover letter / Certificates / Other (leave empty).
   After submit the form disappears. Success text: "We have received your application and will contact you shortly" (English pages). BITS shows
   no text at all, only the removed form: confirm by the portal's email ("Deine Bewerbung als … / Your application as …") before logging `Applied`.
 - **Answers that are choices, not facts** (VESTIGAS): residence = greater Munich; work style = regular office 2–3 days (matches `remote: hybrid_ok`);
   years of experience = the profile's `years_of_experience` bucket (4 → "4–5 years", never the bucket the posting asks for); Python = "Regular production use
   (incl. CI/CD, testing)" (verifiable from the fact bank, not "expert"); English / German = C1 option.
-- **Do not** use the pane for these pages, and do not log `Skipped` because of the check (BITS, Eraneos and VESTIGAS were wrongly logged 放弃投递 first and
-  corrected after the Chrome run).
+- **Do not** log `Skipped` because of the check (BITS, Eraneos and VESTIGAS were wrongly logged 放弃投递 first and
+  corrected after running in Chrome).
 
-## Claude in Chrome: file dialogs, tab groups and subagents · 2026-11-23
-- **`file_upload` does not reach custom upload widgets** (Dräger eRecruitment, SAP UI5 uploaders): it fills the `<input type=file>` but the page's own handler never runs. Workaround that worked: front the tab, click the page's real upload button (`computer left_click` by ref/coordinates), then `tools/upload_file.sh "<abs path>" "Google Chrome"` (it drives the macOS Open sheet of the named process; `osascript … count of sheets of window 1` must show 1). Never move a file input into `<body>` on SAP pages: it breaks the uploader (Browse does nothing until the page is reloaded).
+## Browser Agent: file dialogs, tabs and subagents · 2026-11-23
+- **Custom upload widgets** (Dräger eRecruitment, SAP UI5 uploaders): front the tab, have the Browser Agent click the page's real upload button, then run `tools/upload_file.sh "<abs path>" "Google Chrome"` locally (it drives the macOS Open sheet of the named process; `osascript … count of sheets of window 1` must show 1). Never move a file input into `<body>` on SAP pages: it breaks the uploader (Browse does nothing until the page is reloaded).
 - **The native file sheet only opens in the FRONT tab of Chrome's window**: bring a background tab forward first, e.g. `osascript -e 'tell application "Google Chrome" to set active tab index of window 1 to <n>'` (find n by URL).
-- **The Claude-in-Chrome tab group is fragile**: a subagent that calls `tabs_context_mcp {createIfEmpty:true}` and then closes its blank tab destroys the group; tabs then stay open but are "not in Claude's tab group" and the user's signed-in tabs become unreachable. They are also not shared with subagents (separate sessions): do Chrome work that needs the user's signed-in tabs in the MAIN session, run at most one Chrome agent at a time, never close the last tab of a group, and keep tabs open until all rows are done.
+- **Keep one `browser` subagent per job sequentially** (never in parallel, because they share Chrome and the macOS file dialog), and reuse the same `browser` subagent via `send_message` when continuing a paused tab.
 - **SuccessFactors apply flows (DKB, SIGNAL IDUNA, VW/CARIAD)** ask for their own "Anmelden" even when another tab is logged in (browser-prefilled credentials: the user clicks it). UI5 dropdowns ignore typed keys: real clicks only, no a11y tree (screenshots).
 
 ## Receipts without a job title must not create rows · 2026-11-23

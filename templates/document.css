@@ -6,6 +6,7 @@
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.36; color: var(--ink); }
 a { color: inherit; text-decoration: none; }
+li a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; margin-bottom: 3mm; }
 header.top img.photo { width: 26mm; height: 33mm; object-fit: cover; border-radius: 2px; }
 h1 { font-size: 19pt; margin: 0; letter-spacing: .2px; }
@@ -13,11 +14,13 @@ h1 { font-size: 19pt; margin: 0; letter-spacing: .2px; }
 .contact, .langs { color: var(--muted); margin-top: .8mm; }
 .summary { margin: 2.5mm 0 1mm; }
 h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: .9px; color: var(--accent); margin: 3.1mm 0 1.2mm;
-     padding-bottom: .6mm; border-bottom: .6pt solid var(--rule); }
+     padding-bottom: .6mm; border-bottom: .6pt solid var(--rule); break-after: avoid; page-break-after: avoid; }
 .entry { margin-bottom: 1.8mm; break-inside: avoid; }
 .entry .row { display: flex; justify-content: space-between; gap: 4mm; }
 .entry .what { font-weight: 600; }
-.entry .when { color: var(--muted); white-space: nowrap; }
+.entry .when { display: flex; justify-content: flex-end; align-items: baseline; gap: 3.5mm; color: var(--muted); white-space: nowrap; }
+.entry .date { text-align: right; }
+.entry .where { min-width: 17mm; text-align: left; }
 .entry .note { color: var(--muted); font-style: italic; }
 ul { margin: .6mm 0 0 0; padding-left: 4.2mm; }
 li { margin: .3mm 0; }

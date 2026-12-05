@@ -14,7 +14,7 @@ When an item is done, delete it here and mention it in the PR.
   - Detect the check at scan time (Personio, Indeed quick-apply, Dover) and show it in the shortlist ("human check at the end"),
     so the user decides before the work is done.
   - One "hand-off queue": bring each waiting tab to the front in turn and wait for the user's tick, instead of a list of tabs.
-  - Personio Turnstile fails in the built-in browser: try the same form in Claude in Chrome (the user's real browser),
+  - Personio Turnstile fails in embedded panes: run the form via Antigravity's built-in Browser Agent (in real Chrome),
     where the user can pass it; or offer the company's e-mail application address when the posting gives one.
   - Send a push notification when a tab waits on a human check, so the user can tick it while the batch goes on.
 - **Fewer checks in the first place (2026-11-16 review):** challenges come from anonymous, fast or headless traffic, not from
