@@ -105,9 +105,9 @@ Steps 2–4 are a conversation; keep each message short and batch questions. Whe
 4. **Plus / minus pass** (CV rules 11, 13, 14): one table over every entry and bullet of the base CV —
    `item | plus / neutral / minus for THIS posting | proposal (keep / shorten / move / drop) | reason`.
    Contested items get pro and con. Wait for the user's decisions.
-5. **Write `cv.yaml`**: headline and summary aimed at the posting; bullets reordered so the posting's top requirements are
+5. **Write `cv.yaml`**: headline and summary aimed at the posting; include full street address, postal code and city from `config/profile.yaml`; bullets reordered so the posting's top requirements are
    answered first; the posting's keywords (exact spelling, DE/EN as in the posting) appear in summary and bullets where true;
-   1 page under 10 years of experience; run the **wording pass** (shared stack once in a lead line, general descriptors for rare names).
+   1 page under 10 years of experience (or a balanced 2-page layout using `page_break: true` on `Education` / `Publications` for PhD / R&D / Senior roles with full patent and IEEE publication lists, including official DOI hyperlinks via `{before, text, url, after}`); run the **wording pass** (shared stack once in a lead line, general descriptors for rare names).
    Render to `<First>-<Last>-CV-<Company>.pdf`.
 6. **Cover letter** when the form has a cover-letter slot, the form requires one, or `strategy.cover_letter: always`:
    - one verifiable company fact for paragraph 1 — open the company's site or newsroom, record the URL in `changes.md`;

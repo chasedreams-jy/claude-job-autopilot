@@ -5,10 +5,10 @@ Origin: reverse-engineered from CVs that won interviews and an offer in 2025–2
 other candidates' CVs. Numbers in brackets are referenced by `tools/doc_check.py` and the writer skill.
 
 ## Format
-1. **Length**: under 10 years of experience → 1 page, never more than 2. Reverse chronological. Every entry dated to the
+1. **Length**: under 10 years of experience → 1 page, never more than 2. **Exception for PhD / R&D / Senior / Principal roles with publications and patents**: a balanced **2-page** layout is preferred over cramping Page 1 — keep Page 1 focused on summary, experience and skills, and start Page 2 cleanly (using `page_break: true` on Education or Publications) with education, patents, full publication citations and awards/peer review. Reverse chronological. Every entry dated to the
    month (`MM/YYYY` or `Mon YYYY`, one style throughout).
 2. **Language** = the posting's language. A German posting gets a German CV unless it says English is fine.
-3. **Header**: name · a title aimed at the target role · city · phone · email · LinkedIn (clickable) · languages with CEFR level
+3. **Header**: name · a title aimed at the target role · full street address, postal code and city (from `config/profile.yaml`, matching the cover letter) · phone · email · LinkedIn (clickable, if present) · languages with CEFR level
    (e.g. `Deutsch C1`). Photo, date of birth and marital status are optional, not expected.
 4. **Machine-readable PDF**: real text, one column, standard section headings, no text inside images, no tables for layout.
    Many recruiters read the ATS-parsed version — two-column templates come out interleaved and unreadable.
@@ -24,8 +24,7 @@ other candidates' CVs. Numbers in brackets are referenced by `tools/doc_check.py
 8. **Skills grouped by category**, only skills the experience section proves. No hollow qualifiers
    ("proficient", "professional", "expert", "熟练") — show the level through the bullets.
 9. **Each achievement appears once.** Do not repeat the same result under experience, achievements and publications.
-10. **Education**: degree · university · grade. Non-German grades state the scale or the German equivalent. Universities
-    unknown in Germany get one line of positioning (e.g. "top-tier '985' university").
+10. **Education**: degree · university · grade. Non-German grades state the scale or the German equivalent. Keep entries concise: omit redundant completion words (e.g. `abgeschlossen`) when dates and grades already show completion, and avoid extra positioning notes unless the university is unfamiliar and context helps; use city (or country for distant Bachelor degrees) in `where`.
 11. **Degree status is explicit**: ongoing / completed / discontinued — especially a PhD. Never make HR guess.
     A discontinued degree is judged against the posting:
     - **plus** — discontinued PhD with strong papers or projects; or credits nearly complete, good grades, skills that match
@@ -85,4 +84,5 @@ The first reader is usually a recruiter or an ATS filter, not an engineer. The e
     - The summary and the skills list may name a term again (ATS keyword match); the bullets of one position never repeat it.
 21. **Rules 19 and 20 do not remove keywords.** The posting's keywords (rule 5, rule 15) appear once in the lead line or the skills list. Fewer repeats, same coverage.
 22. **Facts stay facts.** Rewording for readability never adds a skill, number or duration (rule 7). The fact bank keeps its precise engineer wording; only the CV text is rewritten.
+23. **Publications and patents.** Never reduce publications or patents to a bare count (e.g. "7 papers, 2 patents") on R&D / Senior / Principal applications. List full patent numbers and titles, and full bibliographic citations with clickable official DOI hyperlinks (`{before, text, url, after}` in `cv.yaml`). Always keep section headings with their items (`break-after: avoid`) and balance page breaks cleanly.
 
