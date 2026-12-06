@@ -18,7 +18,8 @@ Fills out Chinese university / research institute talent forum registration form
    - Publication PDFs in `knowledge/library/publication/`
 3. **Mark missing personal/unverified fields clearly.** Never guess birth date, ethnicity (民族), hometown (籍贯), supervisor names if absent, citation counts (他引次数), or patent grant dates. Put `[待填写]` or `[待确认]` in the cell and list all of them in the final reply.
 4. **Verify metrics via web search.** Use `search_web` to look up exact journal Impact Factors (JCR IF), JCR quartiles (Q1/Q2), Vol/Issue/Pages, and university QS/THE rankings (e.g. FAU QS ranking) when not present in the PDFs.
-5. **Never submit or email anything without user confirmation.**
+5. **Refresh citations on every new application.** Before filling out a new forum application, query current citation counts (e.g. via OpenAlex API or Google Scholar) for the papers in `knowledge/career/cn_profile.yaml`, update `cn_profile.yaml` (and run `python tools/backup.py save`), and use the refreshed numbers in the form.
+6. **Never submit or email anything without user confirmation.**
 
 ## Procedure
 
