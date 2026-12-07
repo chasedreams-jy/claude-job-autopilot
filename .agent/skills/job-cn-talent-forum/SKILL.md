@@ -53,7 +53,7 @@ Read:
   - **工作经历**: full-time first, then part-time/internships, chronological (`起始时间`, `终止时间`, `国家`, `工作单位`, `职务（中英文）`, `从事专业`, `工作性质`).
   - **二、主要学术成果、创新成果简介**: respect the character limit (usually ≤ 500 Chinese characters).
   - **三、代表性成果**: 3.1 paper counts (first author / corresponding author / co-author, SCI/EI breakdown), 3.2 up to 5 representative papers, 3.3 major projects, 3.4 awards, 3.5 patents, 3.6 academic service (journal reviewing, mentoring).
-- Save as `<name>_已填写.docx` and also convert to `<name>_已填写.doc` via `textutil -convert doc "<out.docx>" -output "<out.doc>"`.
+- Save as `<name>_已填写.docx` (only convert to `<name>_已填写.doc` via `textutil -convert doc` if the portal/user strictly requires legacy `.doc`, to avoid duplicate files).
 
 ### 4. Fill the summary spreadsheet (`.xls` / `.xlsx`)
 - **If `.xls`**:
